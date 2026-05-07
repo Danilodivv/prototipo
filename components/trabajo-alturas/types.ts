@@ -1,4 +1,55 @@
 export type RespuestaCheck = "si" | "no" | "na" | null;
+export type UnidadPeso = "Lb" | "Kg" | "Ton";
+export type UnidadLongitud = "Mt" | "Ft";
+export type FrenteOperacion = "Frente" | "Lado" | "Atras" | "360" | "";
+export type TipoEslinga = "Cable" | "Cadena" | "Malla" | "Sintetica" | "";
+export type TipoConexion = "Vertical" | "Casada" | "Ahorcada" | "Canasta" | "";
+
+export interface ValorConUnidad {
+  valor: number | "";
+  unidad: UnidadPeso;
+}
+
+export interface ValorConUnidadLongitud {
+  valor: number | "";
+  unidad: UnidadLongitud;
+}
+
+export interface PlanIzaje {
+  nombreCarga: string;
+  frenteOperacion: FrenteOperacion;
+  
+  // Selección de Aparejos - Eslingas
+  eslingaCapacidad: ValorConUnidad;
+  eslingaTipo: TipoEslinga;
+  eslingaConexion: TipoConexion;
+  pesoAparejo: ValorConUnidad;
+  
+  // Cálculo de Izaje de Carga
+  pesoCarga: ValorConUnidad;
+  pesoEslingas: ValorConUnidad;
+  pesoGanchos: ValorConUnidad;
+  otrosPesos: ValorConUnidad;
+  cargaBrutaTotal: ValorConUnidad;
+  
+  // Capacidad de la Grúa
+  capacidadGrua: ValorConUnidad;
+  
+  // Posiciones
+  longitudInicialPluma: ValorConUnidadLongitud;
+  longitudFinalPluma: ValorConUnidadLongitud;
+  
+  // Porcentaje
+  porcentajeCapacidad: number;
+}
+
+export interface PersonaFirma {
+  id: string;
+  nombre: string;
+  apellido: string;
+  cargo: string;
+  firmaUrl: string;
+}
 
 export interface FormData {
   // Sección inicial
@@ -28,6 +79,12 @@ export interface FormData {
 
   // Consideraciones protección y rescate (6 preguntas)
   proteccionRescate: RespuestaCheck[];
+
+  // Plan de Izaje de Carga
+  planIzaje: PlanIzaje;
+
+  // Personal asignado (precargado)
+  personalAsignado: PersonaFirma[];
 }
 
 export const EQUIPOS = [

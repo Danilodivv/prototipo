@@ -13,11 +13,14 @@ import {
   Shield,
   ShieldCheck,
   Anchor,
+  Weight,
+  Users,
 } from "lucide-react";
 
 import {
   FormData,
   RespuestaCheck,
+  PlanIzaje,
   VERIFICACION_INICIAL_PREGUNTAS,
   SEGURIDAD_GENERAL_PREGUNTAS,
   PROTECCION_RESCATE_PREGUNTAS,
@@ -28,11 +31,56 @@ import SeccionEquipo from "./SeccionEquipo";
 import SeccionChecklist from "./SeccionChecklist";
 import SectionHeader from "./SectionHeader";
 import ProgressBar from "./ProgressBar";
+import SeccionPlanIzaje from "./SeccionPlanIzaje";
+import SeccionFirmas from "./SeccionFirmas";
 
 interface ModalTrabajoAlturasProps {
   open: boolean;
   onClose: () => void;
 }
+
+const INITIAL_PLAN_IZAJE: PlanIzaje = {
+  nombreCarga: "",
+  frenteOperacion: "",
+  eslingaCapacidad: { valor: "", unidad: "Kg" },
+  eslingaTipo: "",
+  eslingaConexion: "",
+  pesoAparejo: { valor: "", unidad: "Kg" },
+  pesoCarga: { valor: "", unidad: "Kg" },
+  pesoEslingas: { valor: "", unidad: "Kg" },
+  pesoGanchos: { valor: "", unidad: "Kg" },
+  otrosPesos: { valor: "", unidad: "Kg" },
+  cargaBrutaTotal: { valor: 0, unidad: "Kg" },
+  capacidadGrua: { valor: "", unidad: "Kg" },
+  longitudInicialPluma: { valor: "", unidad: "Mt" },
+  longitudFinalPluma: { valor: "", unidad: "Mt" },
+  porcentajeCapacidad: 0,
+};
+
+// Sample pre-loaded personnel for demo
+const PERSONAL_DEMO = [
+  {
+    id: "1",
+    nombre: "Carlos",
+    apellido: "Rodriguez Martinez",
+    cargo: "Supervisor de Seguridad",
+    firmaUrl: "",
+  },
+  {
+    id: "2",
+    nombre: "Maria Elena",
+    apellido: "Gomez Perez",
+    cargo: "Técnico en Alturas",
+    firmaUrl: "",
+  },
+  {
+    id: "3",
+    nombre: "Juan Pablo",
+    apellido: "Hernandez Lopez",
+    cargo: "Operador de Grúa",
+    firmaUrl: "",
+  },
+];
 
 const INITIAL_FORM: FormData = {
   modalidad: "",
@@ -51,6 +99,8 @@ const INITIAL_FORM: FormData = {
   verificacionInicial: Array(11).fill(null),
   seguridadGeneral: Array(11).fill(null),
   proteccionRescate: Array(6).fill(null),
+  planIzaje: INITIAL_PLAN_IZAJE,
+  personalAsignado: PERSONAL_DEMO,
 };
 
 const STEP_LABELS = [
@@ -60,9 +110,11 @@ const STEP_LABELS = [
   "Verif.",
   "Seg.",
   "Prot.",
+  "Izaje",
+  "Firmas",
 ];
 
-type Step = 0 | 1 | 2 | 3 | 4 | 5;
+type Step = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 export default function ModalTrabajoAlturas({
   open,
@@ -114,6 +166,10 @@ export default function ModalTrabajoAlturas({
     },
     []
   );
+
+  const updatePlanIzaje = useCallback((planIzaje: PlanIzaje) => {
+    setForm((prev) => ({ ...prev, planIzaje }));
+  }, []);
 
   const handleSubmit = () => {
     setSubmitted(true);
@@ -210,6 +266,31 @@ export default function ModalTrabajoAlturas({
         />
       </div>
     ),
+    6: (
+      <div className="flex flex-col gap-5">
+        <SectionHeader
+          icon={<Weight size={20} />}
+          title="Plan de Izaje de Carga"
+          subtitle="Configura los parámetros del izaje y verifica la capacidad"
+          badge="Paso 7"
+        />
+        <SeccionPlanIzaje
+          data={form.planIzaje}
+          onChange={updatePlanIzaje}
+        />
+      </div>
+    ),
+    7: (
+      <div className="flex flex-col gap-5">
+        <SectionHeader
+          icon={<Users size={20} />}
+          title="Personal Asignado"
+          subtitle="Revisa el personal y sus firmas en el documento"
+          badge="Paso 8"
+        />
+        <SeccionFirmas personal={form.personalAsignado} />
+      </div>
+    ),
   };
 
   return (
@@ -260,7 +341,7 @@ export default function ModalTrabajoAlturas({
             <div className="px-5 pb-4">
               <ProgressBar
                 step={step}
-                totalSteps={6}
+                totalSteps={8}
                 stepLabels={STEP_LABELS}
               />
             </div>
@@ -309,7 +390,7 @@ export default function ModalTrabajoAlturas({
                   </button>
                 )}
 
-                {step < 5 ? (
+                {step < 7 ? (
                   <button
                     type="button"
                     onClick={() => setStep((s) => (s + 1) as Step)}
@@ -332,7 +413,7 @@ export default function ModalTrabajoAlturas({
 
               {/* Step counter */}
               <p className="text-center text-[10px] text-gray-400 mt-2.5 font-medium">
-                Sección {step + 1} de 6
+                Sección {step + 1} de 8
               </p>
             </div>
           )}
