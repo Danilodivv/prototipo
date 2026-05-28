@@ -1,4 +1,4 @@
-import { Form, Section, DEFAULT_CHECKLIST_OPTIONS } from '@/types/form'
+import { Form, Section, DEFAULT_CHECKLIST_OPTIONS, UNIT_PRESETS } from '@/types/form'
 
 export const BASE_SECTIONS: Section[] = [
   {
@@ -9,7 +9,6 @@ export const BASE_SECTIONS: Section[] = [
     identifier: 'info',
     order: 1,
     isBaseSection: true,
-    sectionType: 'questions',
     questions: [
       {
         id: 'q1',
@@ -18,7 +17,9 @@ export const BASE_SECTIONS: Section[] = [
         placeholder: 'Ej: Contratista',
         required: true,
         visible: true,
-        order: 1
+        order: 1,
+        icon: 'building',
+        width: 'half'
       },
       {
         id: 'q2',
@@ -27,7 +28,9 @@ export const BASE_SECTIONS: Section[] = [
         placeholder: 'Ej: ABC-123',
         required: true,
         visible: true,
-        order: 2
+        order: 2,
+        icon: 'tag',
+        width: 'half'
       },
       {
         id: 'q3',
@@ -36,7 +39,9 @@ export const BASE_SECTIONS: Section[] = [
         placeholder: 'Ej: M001',
         required: false,
         visible: true,
-        order: 3
+        order: 3,
+        icon: 'phone',
+        width: 'half'
       },
       {
         id: 'q4',
@@ -45,7 +50,9 @@ export const BASE_SECTIONS: Section[] = [
         placeholder: 'Ej: Centro',
         required: true,
         visible: true,
-        order: 4
+        order: 4,
+        icon: 'map-pin',
+        width: 'half'
       },
       {
         id: 'q5',
@@ -54,7 +61,9 @@ export const BASE_SECTIONS: Section[] = [
         placeholder: 'N° orden',
         required: true,
         visible: true,
-        order: 5
+        order: 5,
+        icon: 'clipboard',
+        width: 'half'
       },
       {
         id: 'q6',
@@ -63,7 +72,9 @@ export const BASE_SECTIONS: Section[] = [
         placeholder: 'N° consig.',
         required: false,
         visible: true,
-        order: 6
+        order: 6,
+        icon: 'hash',
+        width: 'half'
       },
       {
         id: 'q7',
@@ -72,7 +83,9 @@ export const BASE_SECTIONS: Section[] = [
         placeholder: 'Dirección del sitio de trabajo',
         required: true,
         visible: true,
-        order: 7
+        order: 7,
+        icon: 'home',
+        width: 'full'
       },
       {
         id: 'q8',
@@ -81,7 +94,10 @@ export const BASE_SECTIONS: Section[] = [
         placeholder: 'Describa detalladamente la actividad a realizar...',
         required: true,
         visible: true,
-        order: 8
+        order: 8,
+        icon: 'file-text',
+        width: 'full',
+        rows: 4
       }
     ]
   },
@@ -93,7 +109,6 @@ export const BASE_SECTIONS: Section[] = [
     identifier: 'fechas',
     order: 2,
     isBaseSection: true,
-    sectionType: 'questions',
     questions: [
       {
         id: 'q9',
@@ -101,7 +116,8 @@ export const BASE_SECTIONS: Section[] = [
         type: 'date',
         required: true,
         visible: true,
-        order: 1
+        order: 1,
+        width: 'half'
       },
       {
         id: 'q10',
@@ -109,7 +125,8 @@ export const BASE_SECTIONS: Section[] = [
         type: 'time',
         required: true,
         visible: true,
-        order: 2
+        order: 2,
+        width: 'half'
       },
       {
         id: 'q11',
@@ -117,7 +134,8 @@ export const BASE_SECTIONS: Section[] = [
         type: 'date',
         required: false,
         visible: true,
-        order: 3
+        order: 3,
+        width: 'half'
       }
     ]
   },
@@ -129,18 +147,26 @@ export const BASE_SECTIONS: Section[] = [
     identifier: 'equipo',
     order: 3,
     isBaseSection: true,
-    sectionType: 'selection',
-    selectionMultiple: false,
-    selectionOptions: [
-      { id: 'opt1', label: 'Pretal', value: 'pretal', icon: 'layers' },
-      { id: 'opt2', label: 'Escalera', value: 'escalera', icon: 'git-branch' },
-      { id: 'opt3', label: 'Canasta', value: 'canasta', icon: 'grid' },
-      { id: 'opt4', label: 'Andamio', value: 'andamio', icon: 'layout' },
-      { id: 'opt5', label: 'Torre', value: 'torre', icon: 'radio' },
-      { id: 'opt6', label: 'Plataforma', value: 'plataforma', icon: 'square' },
-      { id: 'opt7', label: 'Ninguno', value: 'ninguno', icon: 'minus-circle' }
-    ],
-    questions: []
+    questions: [
+      {
+        id: 'q-equipo-visual',
+        label: 'Tipo de Equipo',
+        type: 'select-visual',
+        required: true,
+        visible: true,
+        order: 1,
+        maxSelections: 1,
+        options: [
+          { id: 'opt1', label: 'Pretal', value: 'pretal', icon: 'layers' },
+          { id: 'opt2', label: 'Escalera', value: 'escalera', icon: 'git-branch' },
+          { id: 'opt3', label: 'Canasta', value: 'canasta', icon: 'grid' },
+          { id: 'opt4', label: 'Andamio', value: 'andamio', icon: 'layout' },
+          { id: 'opt5', label: 'Torre', value: 'torre', icon: 'radio' },
+          { id: 'opt6', label: 'Plataforma', value: 'plataforma', icon: 'square' },
+          { id: 'opt7', label: 'Ninguno', value: 'ninguno', icon: 'minus-circle' }
+        ]
+      }
+    ]
   },
   {
     id: 'section-verificacion',
@@ -150,7 +176,6 @@ export const BASE_SECTIONS: Section[] = [
     identifier: 'verif',
     order: 4,
     isBaseSection: true,
-    sectionType: 'questions',
     questions: [
       {
         id: 'q12',
@@ -189,7 +214,6 @@ export const BASE_SECTIONS: Section[] = [
     identifier: 'seg',
     order: 5,
     isBaseSection: true,
-    sectionType: 'questions',
     questions: [
       {
         id: 'q15',
@@ -237,17 +261,25 @@ export const BASE_SECTIONS: Section[] = [
     identifier: 'prot',
     order: 6,
     isBaseSection: true,
-    sectionType: 'selection',
-    selectionMultiple: true,
-    selectionOptions: [
-      { id: 'epp1', label: 'Casco', value: 'casco', icon: 'hard-hat' },
-      { id: 'epp2', label: 'Guantes', value: 'guantes', icon: 'hand' },
-      { id: 'epp3', label: 'Gafas', value: 'gafas', icon: 'eye' },
-      { id: 'epp4', label: 'Arnés', value: 'arnes', icon: 'link' },
-      { id: 'epp5', label: 'Botas', value: 'botas', icon: 'footprints' },
-      { id: 'epp6', label: 'Chaleco', value: 'chaleco', icon: 'shirt' }
-    ],
-    questions: []
+    questions: [
+      {
+        id: 'q-epp-visual',
+        label: 'EPP Requeridos',
+        type: 'select-visual',
+        required: true,
+        visible: true,
+        order: 1,
+        maxSelections: 6,
+        options: [
+          { id: 'epp1', label: 'Casco', value: 'casco', icon: 'hard-hat' },
+          { id: 'epp2', label: 'Guantes', value: 'guantes', icon: 'hand' },
+          { id: 'epp3', label: 'Gafas', value: 'gafas', icon: 'eye' },
+          { id: 'epp4', label: 'Arnés', value: 'arnes', icon: 'link' },
+          { id: 'epp5', label: 'Botas', value: 'botas', icon: 'footprints' },
+          { id: 'epp6', label: 'Chaleco', value: 'chaleco', icon: 'shirt' }
+        ]
+      }
+    ]
   },
   {
     id: 'section-izaje',
@@ -257,7 +289,6 @@ export const BASE_SECTIONS: Section[] = [
     identifier: 'izaje',
     order: 7,
     isBaseSection: true,
-    sectionType: 'questions',
     questions: [
       {
         id: 'q19',
@@ -266,7 +297,8 @@ export const BASE_SECTIONS: Section[] = [
         placeholder: 'Ej: Motor eléctrico 500kg',
         required: true,
         visible: true,
-        order: 1
+        order: 1,
+        width: 'full'
       },
       {
         id: 'q20',
@@ -286,16 +318,23 @@ export const BASE_SECTIONS: Section[] = [
         id: 'q21',
         label: 'Capacidad de Eslingas',
         type: 'unit-input',
-        placeholder: '0',
         required: true,
         visible: true,
         order: 3,
-        units: [
-          { id: 'lb', label: 'Lb', value: 'lb' },
-          { id: 'kg', label: 'Kg', value: 'kg' },
-          { id: 'ton', label: 'Ton', value: 'ton' }
-        ],
+        unitCategory: 'peso',
+        units: UNIT_PRESETS.peso,
         defaultUnit: 'kg'
+      },
+      {
+        id: 'q22',
+        label: 'Longitud de Eslingas',
+        type: 'unit-input',
+        required: false,
+        visible: true,
+        order: 4,
+        unitCategory: 'longitud',
+        units: UNIT_PRESETS.longitud,
+        defaultUnit: 'mt'
       }
     ]
   },
@@ -307,25 +346,28 @@ export const BASE_SECTIONS: Section[] = [
     identifier: 'firmas',
     order: 8,
     isBaseSection: true,
-    sectionType: 'questions',
     questions: [
       {
-        id: 'q22',
+        id: 'q23',
         label: 'Nombre del Responsable',
         type: 'text',
         placeholder: 'Nombre completo',
         required: true,
         visible: true,
-        order: 1
+        order: 1,
+        icon: 'users',
+        width: 'half'
       },
       {
-        id: 'q23',
+        id: 'q24',
         label: 'Cargo',
         type: 'text',
         placeholder: 'Cargo del responsable',
         required: true,
         visible: true,
-        order: 2
+        order: 2,
+        icon: 'briefcase',
+        width: 'half'
       }
     ]
   }
@@ -359,7 +401,7 @@ export const QUESTION_TYPES = [
   { value: 'number', label: 'Número', description: 'Solo valores numéricos' },
   { value: 'checklist', label: 'Checklist', description: 'Opciones Sí/No/N/A' },
   { value: 'select', label: 'Selección', description: 'Lista desplegable' },
-  { value: 'radio', label: 'Opción única', description: 'Seleccionar una opción' },
+  { value: 'select-visual', label: 'Selección visual', description: 'Opciones con íconos' },
   { value: 'unit-input', label: 'Con unidad', description: 'Número con unidad de medida' },
   { value: 'toggle-group', label: 'Grupo de toggles', description: 'Botones de selección' },
   { value: 'date', label: 'Fecha', description: 'Selector de fecha' },

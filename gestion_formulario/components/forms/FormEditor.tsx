@@ -283,11 +283,7 @@ export function FormEditor({ isOpen, onClose, onSave, form }: FormEditorProps) {
                       <div className="flex items-center gap-3 mt-1 text-xs text-gray-400">
                         <span className="uppercase">{section.identifier}</span>
                         <span>•</span>
-                        <span>
-                          {section.sectionType === 'selection'
-                            ? `${section.selectionOptions?.length || 0} opciones`
-                            : `${section.questions.length} preguntas`}
-                        </span>
+                        <span>{section.questions.length} preguntas</span>
                       </div>
                     </div>
 
@@ -384,11 +380,7 @@ export function FormEditor({ isOpen, onClose, onSave, form }: FormEditorProps) {
                           <span className="uppercase bg-gray-100 px-2 py-0.5 rounded">
                             {baseSection.identifier}
                           </span>
-                          <span>
-                            {baseSection.sectionType === 'selection'
-                              ? `${baseSection.selectionOptions?.length || 0} opciones`
-                              : `${baseSection.questions.length} preguntas`}
-                          </span>
+                          <span>{baseSection.questions.length} preguntas</span>
                         </div>
                       </div>
                       {!isAlreadyAdded && (

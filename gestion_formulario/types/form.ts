@@ -4,12 +4,13 @@ export type QuestionType =
   | 'number' 
   | 'checklist' 
   | 'select' 
-  | 'radio' 
+  | 'select-visual'
   | 'unit-input' 
-  | 'icon-select'
   | 'toggle-group'
   | 'date'
   | 'time'
+
+export type UnitCategory = 'peso' | 'longitud'
 
 export interface ChecklistOption {
   id: string
@@ -31,6 +32,8 @@ export interface UnitOption {
   value: string
 }
 
+export type FieldWidth = 'full' | 'half'
+
 export interface Question {
   id: string
   label: string
@@ -39,10 +42,14 @@ export interface Question {
   required: boolean
   visible: boolean
   order: number
+  icon?: string
+  width?: FieldWidth
+  rows?: number // for textarea
   options?: ChecklistOption[] | SelectOption[]
+  unitCategory?: UnitCategory // for unit-input
   units?: UnitOption[]
   defaultUnit?: string
-  helperText?: string
+  maxSelections?: number // for select-visual (replaces selectionMultiple)
   validation?: {
     min?: number
     max?: number
@@ -59,9 +66,6 @@ export interface Section {
   order: number
   questions: Question[]
   isBaseSection?: boolean
-  sectionType?: 'questions' | 'selection' // 'selection' for sections like equipment selection
-  selectionOptions?: SelectOption[]
-  selectionMultiple?: boolean
 }
 
 export interface Form {
@@ -82,19 +86,24 @@ export const DEFAULT_CHECKLIST_OPTIONS: ChecklistOption[] = [
   { id: '3', label: 'N/A', value: 'na', icon: 'minus' }
 ]
 
-// Available icons for sections
+// Unit presets by category
+export const UNIT_PRESETS: Record<UnitCategory, UnitOption[]> = {
+  peso: [
+    { id: 'kg', label: 'Kg', value: 'kg' },
+    { id: 'lb', label: 'Lb', value: 'lb' },
+    { id: 'ton', label: 'Ton', value: 'ton' }
+  ],
+  longitud: [
+    { id: 'mt', label: 'Mt', value: 'mt' },
+    { id: 'ft', label: 'Ft', value: 'ft' }
+  ]
+}
+
+// Available icons for sections and questions
 export const SECTION_ICONS = [
   'info', 'calendar', 'users', 'check-circle', 'shield', 'settings',
   'clipboard', 'file-text', 'tool', 'truck', 'map-pin', 'alert-triangle',
-  'lock', 'unlock', 'eye', 'edit', 'layers', 'grid', 'list', 'package'
+  'lock', 'unlock', 'eye', 'edit', 'layers', 'grid', 'list', 'package',
+  'building', 'phone', 'mail', 'hash', 'tag', 'bookmark', 'flag',
+  'star', 'heart', 'clock', 'bell', 'home', 'briefcase', 'folder'
 ]
-
-// Equipment icons for selection type sections
-export const EQUIPMENT_ICONS: Record<string, string> = {
-  'pretal': 'layers',
-  'escalera': 'git-branch',
-  'canasta': 'grid',
-  'andamio': 'layout',
-  'torre': 'radio',
-  'plataforma': 'square'
-}
